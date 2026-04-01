@@ -1,0 +1,29 @@
+data_config_version = 0
+uuid = "3ab610ed-5816-43c6-8e98-8985d867f13e"
+name = "WorkingMemoryFluctuations"
+plugins = ["store", "defaults", "memorise"]
+
+[config.defaults.storage._]
+checksum = "auto"
+
+[[Dataset]]
+uuid = "d73716a0-974c-4ff9-8e5e-7639cec6243a"
+
+    [[Dataset.loader]]
+    driver = "julia"
+    path = "scripts/dataset.jl"
+    type = "DataFrames.DataFrame"
+
+        [Dataset.loader.arguments]
+        "data#EMiA Fluctuations" = "📇DATASET<<EMiA Fluctuations::DataFrames.DataFrame>>"
+
+[["EMiA Fluctuations"]]
+uuid = "3884454b-409b-45ad-b672-1fd62d66cb09"
+
+    [["EMiA Fluctuations".storage]]
+    driver = "filesystem"
+    checksum = "k12:aae6f9a3b64cf036ff01fc0b68945474"
+    path = "/Users/carlbittendorf/Documents/Projects/AmbulatoryAssessmentDatasets/EMiA/clean/EMiA Fluctuations.csv"
+
+    [["EMiA Fluctuations".loader]]
+    driver = "csv"
