@@ -27,10 +27,10 @@ function draw_chains(chains, indices)
 
     figure = Figure(; size = (800, 250 * length(params)))
 
-    for (i, label) in enumerate(params)
+    for (i, (index, label)) in enumerate(zip(indices, params))
         df = DataFrame(
             :X => repeat(collect(1:iterations), n),
-            :Y => vec(chains.value[:, i, :]),
+            :Y => vec(chains.value[:, index, :]),
             :Chain => repeat(string.(collect(1:n)); inner = iterations)
         )
 
