@@ -1,4 +1,4 @@
-# Modeling the Determinants of Working Memory Fluctuations in Everyday Life
+# Modeling Determinants of Working Memory Fluctuations in Everyday Life
 
 ## Introduction
 
