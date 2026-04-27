@@ -10,10 +10,10 @@ models = [
     "CardiorespiratoryFitness" => (;
         a = [:CardiorespiratoryFitness, :Age], b = [:CardiorespiratoryFitness, :Age]),
     "SubjectiveSleepQuality" => (; z = [:SubjectiveSleepQuality]),
-    "PhysicalActivity" => (; z = [:PhysicalActivity]),
+    "PhysicalActivity" => (; z = [:PhysicalActivity, :SubjectiveSleepQuality]),
     "Affect" => (; z = [:Affect, :SubjectiveSleepQuality, :PhysicalActivity]),
     "SubjectiveCognitiveStrain" => (; z = [:SubjectiveCognitiveStrain]),
-    "PerceivedStress" => (; z = [:PerceivedStress])
+    "PerceivedStress" => (; z = [:PerceivedStress, :SubjectiveSleepQuality])
 ]
 
 for (name, kwargs) in models

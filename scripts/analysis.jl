@@ -28,13 +28,10 @@ minimum(ess_values)
 @chain "models/Core.jld2" begin
     load("chains")
 
-    get_parameters
+    # convert Chains object to DataFrame, where the parameters are columns and the iterations are rows
+    DataFrame
 
-    subset(:Parameter => ByRow(x -> x in ["μ_θ", "μ_φ", "μ_α", "μ_δ"]))
-
-    stack([:Median, :Lower, :Upper])
-    unstack(:Parameter, :value)
-    rename(:variable => :Variable)
+    select("μ_θ", "μ_φ", "μ_α", "μ_δ")
 
     transform(
         :μ_θ => ByRow(logistic) => :θ,
@@ -43,6 +40,15 @@ minimum(ess_values)
         [:μ_α, :μ_δ] => ByRow((α, δ) -> mod(atan(-δ, α) * (24 / (2 * π)), 24)) => :ψ
     )
     transform(:ϕ => ByRow(x -> 0.5 / sqrt(1 + x)) => :σ)
+
+    # convert DataFrame back to Chains
+    Chains(Array(_), names(_))
+
+    get_parameters
+
+    stack([:Median, :Lower, :Upper])
+    unstack(:Parameter, :value)
+    rename(:variable => :Variable)
 end
 
 ####################################################################################################
