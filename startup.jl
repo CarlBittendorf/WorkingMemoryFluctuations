@@ -9,6 +9,13 @@ include("src/figures.jl")
 
 set_aog_theme!()
 
-const TIME_STABLE_COVARIATES = [:Age, :WorkingMemoryLaboratory, :CardiorespiratoryFitness]
-const TIME_VARYING_COVARIATES = [:SubjectiveSleepQuality, :PhysicalActivity, :Affect,
-    :SubjectiveCognitiveStrain, :PerceivedStress]
+const TIME_STABLE_COVARIATES = [
+    :Age, :WorkingMemoryLaboratory, :CardiorespiratoryFitness,
+    :WorkAbilityIndex, :SelfEfficacy, :Loneliness,
+    :Neuroticism, :Extraversion, :OpennessToExperience, :Agreeableness, :Conscientiousness
+]
+
+const TIME_VARYING_COVARIATES = [
+    :SubjectiveSleepQuality, :PhysicalActivity, :Affect,
+    :SubjectiveCognitiveStrain, :PerceivedStress
+]

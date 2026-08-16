@@ -68,7 +68,8 @@ for variable in string.(TIME_STABLE_COVARIATES)
         subset(:Parameter => ByRow(x -> x in ["γ_θ[1]", "γ_φ[1]"]))
         transform(
             :Parameter => ByRow(x -> variable),
-            :Parameter => ByRow(x -> x == "γ_θ[1]" ? "Mean Level" : "Precision") => :Outcome;
+            :Parameter =>
+                ByRow(x -> x == "γ_θ[1]" ? "Mean Level" : "Precision") => :Outcome;
             renamecols = false
         )
     end
@@ -80,7 +81,10 @@ figure = @chain df_params begin
     transform(
         :Parameter => (x -> replace(x,
             "WorkingMemoryLaboratory" => "Working Memory (Laboratory)",
-            "CardiorespiratoryFitness" => "Cardiorespiratory Fitness (Laboratory)"
+            "CardiorespiratoryFitness" => "Cardiorespiratory Fitness (Laboratory)",
+            "WorkAbilityIndex" => "Work Ability Index",
+            "SelfEfficacy" => "Self-Efficacy",
+            "OpennessToExperience" => "Openness to Experience"
         )),
         [:Lower, :Median] => ByRow((x, m) -> m - x) => :Lower,
         [:Upper, :Median] => ByRow((x, m) -> x - m) => :Upper;
@@ -93,7 +97,10 @@ figure = @chain df_params begin
         mapping(
             :Median => "",
             :Parameter => sorter(["Age", "Working Memory (Laboratory)",
-                "Cardiorespiratory Fitness (Laboratory)"]);
+                "Cardiorespiratory Fitness (Laboratory)",
+                "Work Ability Index", "Self-Efficacy", "Loneliness",
+                "Neuroticism", "Extraversion", "Openness to Experience",
+                "Agreeableness", "Conscientiousness"]);
             col = :Outcome => presorted
         ) *
         (
@@ -102,7 +109,7 @@ figure = @chain df_params begin
             mapping()
         );
         facet = (; linkxaxes = :none),
-        axis = (; width = 400, height = 150, ylabel = "", yreversed = true)
+        axis = (; width = 400, height = 550, ylabel = "", yreversed = true)
     )
 end
 

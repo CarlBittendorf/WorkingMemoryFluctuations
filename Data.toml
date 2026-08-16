@@ -22,7 +22,7 @@ uuid = "3884454b-409b-45ad-b672-1fd62d66cb09"
 
     [["EMiA Fluctuations".storage]]
     driver = "filesystem"
-    checksum = "k12:aae6f9a3b64cf036ff01fc0b68945474"
+    checksum = "k12:53588b141c6fa0d8fdc0f8d1f73d5195"
     path = "/Users/carlbittendorf/Documents/Projects/AmbulatoryAssessmentDatasets/EMiA/clean/EMiA Fluctuations.csv"
 
     [["EMiA Fluctuations".loader]]
