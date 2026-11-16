@@ -1,5 +1,5 @@
-using Chain, DataToolkit, DataFrames, Turing, ReverseDiff, StableRNGs, JLD2,
-      AlgebraOfGraphics, CairoMakie
+using Chain, DataToolkit, DataFrames, Turing, ReverseDiff, MCMCChains, StableRNGs, JLD2,
+    AlgebraOfGraphics, CairoMakie
 using StatsFuns: logistic, logit
 using Dates, LinearAlgebra, Statistics
 
