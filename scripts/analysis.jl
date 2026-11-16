@@ -113,7 +113,8 @@ figure = @chain df_params begin
     )
 end
 
-save("figures/Time-Stable Effects.png", figure; px_per_unit = 3)
+save("figures/Time-Stable Effects.png", figure; px_per_unit = 8)
+save("figures/Time-Stable Effects.eps", figure; px_per_unit = 8)
 
 chains = load("models/Age.jld2", "chains")
 
@@ -189,4 +190,5 @@ figure = @chain df_params begin
     )
 end
 
-save("figures/Time-Varying Effects.png", figure; px_per_unit = 3)
+save("figures/Time-Varying Effects.png", figure; px_per_unit = 8)
+save("figures/Time-Varying Effects.eps", figure; px_per_unit = 8)
